@@ -1,0 +1,72 @@
+{
+  "_comment": "所有阈值均可按个人情况修改。数值为百分比时以小数表示（0.02=2%）。",
+
+  "portfolio": {
+    "total_asset_yuan": 1000000,
+    "_total_asset_note": "总资产（元），用于计算各项比例。每晚导入交割单时更新。"
+  },
+
+  "position_limits": {
+    "single_stock_max_pct": 0.15,
+    "_single_stock_note": "单票持仓不超过总资产15%",
+    "single_trade_risk_max_pct": 0.02,
+    "_single_trade_risk_note": "单笔交易最大亏损不超过总资产2%（仓位=愿意亏的金额÷(入场价-止损价)）",
+    "ai_hardware_chain_max_pct": 0.50,
+    "_ai_hardware_chain_note": "AI硬件链（光模块+PCB+GPU/CPU+交换机）合并敞口不超过50%",
+    "single_sector_max_pct": 0.30,
+    "_single_sector_note": "任一GICS子行业敞口不超过30%"
+  },
+
+  "drawdown_controls": {
+    "daily_loss_halt_pct": 0.02,
+    "_daily_loss_note": "单日亏损达2%→当天停止所有操作",
+    "portfolio_max_dd_hard_pct": 0.15,
+    "_portfolio_max_dd_hard_note": "从历史最高净值回撤15%→强制防御模式（不开新仓、逐步减仓）",
+    "portfolio_max_dd_warning_pct": 0.10,
+    "_portfolio_max_dd_warning_note": "回撤达10%→黄灯警告，缩减仓位",
+    "position_dd_review_pct": 0.15,
+    "_position_dd_review_note": "单票从成本价跌15%→强制复查逻辑是否仍在"
+  },
+
+  "discipline_rules": {
+    "consecutive_losses_shrink": 3,
+    "_consecutive_losses_note": "连续亏损3笔后，下一笔仓位自动缩30%",
+    "consecutive_losses_shrink_pct": 0.30,
+    "no_intraday_decision": true,
+    "_no_intraday_note": "盘中不修改止损/不临时加仓/不基于情绪操作",
+    "stop_loss_required": true,
+    "_stop_loss_note": "每笔开仓必须同步设置止损单",
+    "cash_reserve_min_pct": 0.15,
+    "_cash_reserve_note": "现金储备不低于总资产15%"
+  },
+
+  "correlation_groups": {
+    "ai_hardware_chain": {
+      "description": "AI硬件链-同向敞口",
+      "stocks": ["中际旭创", "新易盛", "天孚通信", "沪电股份", "深南电路", "生益科技", "兴森科技", "胜宏科技", "景旺电子"],
+      "max_combined_pct": 0.50,
+      "note": "这些标的在AI叙事逆转时大概率同跌，合并计算敞口上限50%"
+    },
+    "ai_compute_chain": {
+      "description": "AI算力链-美股映射",
+      "stocks": ["英伟达", "AMD", "博通", "Marvell"],
+      "max_combined_pct": 0.40,
+      "note": "美股AI算力敞口"
+    }
+  },
+
+  "entry_exit_discipline": {
+    "require_entry_logic": true,
+    "_entry_note": "每笔开仓必须有书面逻辑记录（产业判断+估值锚+时间预期）",
+    "require_exit_plan": true,
+    "_exit_note": "每笔开仓必须预设退出条件（逻辑止损点+时间止损+目标价）",
+    "require_stop_loss_price": true,
+    "_stop_loss_note": "止损价必须写在交易计划中，且盘中不可下调"
+  },
+
+  "review_frequency": {
+    "daily_check": true,
+    "weekly_deep_review": true,
+    "monthly_full_audit": true
+  }
+}
